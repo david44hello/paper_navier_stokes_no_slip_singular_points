@@ -1,0 +1,169 @@
+version: v0.4
+project:
+  name: >-
+    Prescribed finite blowup sets for no-slip Navier-Stokes flow in smooth bounded domains, given a self-similar profile and five cited results
+  description: >-
+    One compared theorem, NoSlip.theorem_1_2, which is Theorem 1.2 of the paper. It assumes a
+    nonzero smooth backward discretely self-similar profile for the Navier-Stokes equations on
+    three-space, up to an orthogonal map at each return, with velocity and gradient bounded by
+    multiples of the inverse first and second power of the distance (Hypothesis 1.1 of the paper),
+    and five cited results of others as named hypotheses. For every number N >= 1 of points there are
+    constants K >= 1, 0 < theta < 1 and two positive comparison constants that depend only on the
+    profile and N, such that the following holds in every bounded connected open set of three-space with smooth
+    boundary, for every viscosity nu > 0 and every smooth solenoidal background field that
+    vanishes on the wall. For every sufficiently small time T > 0 and all N points of the domain at
+    distance at least K sqrt(nu T) from the wall and from each other there is a smooth solenoidal initial
+    velocity, zero on the wall, for which the unforced equations with zero velocity on the wall
+    have a solution on [0, T), continuous into H^1 from time zero on and smooth up to the wall
+    for positive times, whose set of singular points in the closed domain at time T is exactly the
+    set of the N points. Its velocity is unique among the solutions of this kind. The initial velocity differs from the
+    background only in balls of radius K sqrt(nu T) / 4 about the points, and with
+    l = sqrt(nu T) the difference is at most C_p nu l^(3/p-1) in L^p for 1 <= p < 3 and at most
+    C_s nu l^(1/2-s) in H^s for 0 <= s < 1/2, with constants that are not computed. The L^2 norm of
+    the velocity gradient is comparable to nu^(3/4) (T - t)^(-1/4) for theta T <= t < T. The
+    existence of a profile is not proved. The proof uses only Lean's three standard axioms.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.AP, math-ph]
+  msc2020: [35Q30, 35B44, 35B65, 76D05]
+sources:
+- title: "The Alpöge-Buckmaster Profile Would Let Us Prescribe the Exact Finite Blowup Set for No-Slip Navier-Stokes Flow in Any Smooth Bounded 3D Container"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25647336
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25647336
+  relationship: formalizes
+  note: >-
+    Preprint, December 26, 2026 (version 1: doi:10.5281/zenodo.25647337). Theorem 1.2 is proved
+    from Hypothesis 1.1 and five cited results. For smoothness up to the wall at positive times
+    the paper has an argument of its own, in the proof of Proposition 4.1. Lean uses the
+    published theorem of Galdi in its place.
+- title: "Finite-time blow-up for the Navier-Stokes equations"
+  authors: [L. Alpöge, T. Buckmaster]
+  id: "https://github.com/tristanbuckmaster/navier-stokes/tree/ad53419de079eb8f95f60313473374624a348546"
+  type: paper
+  location: https://github.com/tristanbuckmaster/navier-stokes/tree/ad53419de079eb8f95f60313473374624a348546
+  relationship: other
+  note: >-
+    Manuscript of November 20, 2026. Section 1.1 has the profile hypothesis. Proposition 4.1 with
+    Lemma 4.2 is the hypothesis AlpogeBuckmaster_4_1_and_4_2, Proposition 4.3 is the hypothesis
+    AlpogeBuckmaster_4_3. No Lean code of that repository is used.
+- title: "On estimates of solutions of the non-stationary Stokes problem in anisotropic Sobolev spaces and on estimates for the resolvent of the Stokes operator"
+  authors: [V. A. Solonnikov]
+  id: 10.1070/RM2003v058n02ABEH000613
+  type: paper
+  location: https://doi.org/10.1070/RM2003v058n02ABEH000613
+  relationship: other
+  note: >-
+    Russian Math. Surveys 58 (2003), 331-365. Theorem 1.1, for both exponents 3/2 and for
+    solenoidal solutions of the Stokes equations with viscosity one, zero initial velocity and zero
+    velocity on the wall that are smooth up to the wall, is the hypothesis Solonnikov_1_1.
+- title: "Boundary partial regularity for the Navier-Stokes equations"
+  authors: [G. A. Seregin, T. N. Shilkin, V. A. Solonnikov]
+  id: 10.1007/s10958-005-0502-7
+  type: paper
+  location: https://doi.org/10.1007/s10958-005-0502-7
+  relationship: other
+  note: >-
+    Zap. Nauchn. Sem. POMI 310 (2004), 158-190, in English as "Partial boundary regularity for the
+    Navier-Stokes equations" in J. Math. Sci. (N.Y.) 132 (2006), 339-358. Theorem 1.2 with condition (1.7), at the final time and for boundary
+    suitable weak solutions that are smooth up to the wall before it, is the hypothesis SereginShilkinSolonnikov_1_2.
+- title: "An introduction to the Navier-Stokes initial-boundary value problem"
+  authors: [Giovanni P. Galdi]
+  id: 10.1007/978-3-0348-8424-2_1
+  type: paper
+  location: https://doi.org/10.1007/978-3-0348-8424-2_1
+  relationship: other
+  note: >-
+    In Fundamental Directions in Mathematical Fluid Mechanics, Birkhäuser, 2000, 1-70. Theorem
+    5.2 (ii), smoothness of the velocity up to the wall for positive times, is the hypothesis
+    Galdi_5_2, for viscosity one, zero force and weak solutions that are continuous in time with
+    values in the energy space. The source asks only for continuity with values in L^3.
+related_formalizations:
+- id: "https://github.com/brackxm/clifford-analysis-lean"
+  relationship: builds-on
+  note: >-
+    Three short proofs in NoSlip/HeatPotential/Gaussian.lean, that the Gaussian is a Schwartz
+    function, are adapted from ClassicalAnalysis/Gaussian/GaussianSchwartz.lean by Michael Brackx
+    (Apache License 2.0). The exponent is changed from -|x|^2/2 to -|x|^2.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Exact finite blowup sets for no-slip Navier-Stokes flow, given a self-similar profile and five cited results
+  abstract: >-
+    A machine-checked proof that a nonzero smooth backward discretely self-similar profile with
+    the decay of Alpöge and Buckmaster would allow one to prescribe the singular set of an
+    unforced Navier-Stokes flow with zero velocity on the wall, in every bounded connected smooth
+    domain of three-space: near any smooth solenoidal no-slip background, for every small time T,
+    any N >= 1 points of the domain at distance at least K sqrt(nu T) from the wall and from
+    each other, where K depends only on the profile and N, are exactly the singular points at time T of a flow with a
+    suitable initial velocity. The proof takes the profile and
+    five cited results as hypotheses. The comparison of the Stokes flow of the domain with the
+    whole-space heat flow, the simultaneous correction at all points, the exclusion of other
+    interior singular points, and the reduction of the wall to the cited criterion are proved in
+    Lean, given the cited results.
+status:
+  scope: >-
+    Theorem 1.2 of the paper with all its parts, under Hypothesis 1.1 of the paper and given five
+    cited results, each a named hypothesis of the theorem. Not formalized: the existence of a
+    profile, the five cited results, and the paper's own argument for smoothness up to the wall at
+    positive times in the proof of Proposition 4.1, which is replaced by a published theorem of
+    Galdi. Also not formalized, because Theorem 1.2 does not state it and the Lean proof does not
+    need it: in Proposition 4.1 the square integrability of second derivatives, time derivative and
+    pressure gradient down to time zero, the estimates with exponent 3/2 and the boundary
+    suitability from time zero on, the lower bound of the local L^6 norm of the solution, and the
+    mean-zero normalization of the pressure as part of the statement (it is proved and used inside
+    the proof). In Lemma 2.2, the agreement of the two families of localized responses on common
+    inputs and one fixed compact support inside the ball of radius 3R. Some intermediate steps in
+    their printed form, where the Lean proof goes another way.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The energy space of a domain is the closure in L^2 of the gradients of solenoidal test fields,
+    extended by zero, and a linear map recovers the velocity in L^6 from the gradient. The mild
+    equations in the two results of Alpöge and Buckmaster are tested against the gradients of
+    solenoidal test fields. The theorem states uniqueness of the velocity in addition, for
+    solutions that are continuous into H^1 from time zero on and smooth up to the wall for
+    positive times. The constants in the L^p and H^s bounds are chosen before the domain, the
+    viscosity and the background. The paper prints that they do not depend on the points and on
+    T. The norm of H^s is the Gagliardo norm of the domain. The square integrability of the
+    second derivatives down to time zero, an intermediate step of the paper, is not stated.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: NoSlip
+  statements:
+  - source: "Theorem 1.2, given a profile (Hypothesis 1.1) and five cited results: Alpöge and Buckmaster, Proposition 4.1 with Lemma 4.2 and Proposition 4.3; Solonnikov, Theorem 1.1; Seregin, Shilkin and Solonnikov, Theorem 1.2; Galdi, Theorem 5.2 (ii)"
+    lean: NoSlip.theorem_1_2
+    module: RegistryChallenge
+    status: proved

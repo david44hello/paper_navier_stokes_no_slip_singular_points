@@ -1,0 +1,5 @@
+Copyright (C) Dave Goel 2026--now.
+
+Three short proofs in lean/NoSlip/HeatPotential/Gaussian.lean are adapted from the library
+ClassicalAnalysis, file ClassicalAnalysis/Gaussian/GaussianSchwartz.lean, in the repository
+"Clifford Analysis in Lean" (https://github.com/brackxm/clifford-analysis-lean), copyright (c) 2026 Michael Brackx, Apache License 2.0.
